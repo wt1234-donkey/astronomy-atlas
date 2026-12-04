@@ -41,3 +41,9 @@
 .bubble{transform-box:fill-box;transform-origin:center;animation:bubble 5s ease-in-out infinite alternate}
 @keyframes bubble{to{transform:scale(1.12);opacity:.65}}
 @media(max-width:760px){.topic-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:0 0 10px}.topic-filters button{white-space:nowrap;flex:none}.topic-list{flex:none}.diagram-controls{min-height:88px}}
+.rv-orbit{transform-origin:315px 175px;animation:spin 9s linear infinite}
+.wobble{animation:wobble 4.5s ease-in-out infinite alternate}
+.tide-pulse{transform-origin:342px 230px;animation:tide-pulse 4.5s ease-in-out infinite alternate}
+@keyframes wobble{to{transform:translateX(22px)}}
+@keyframes tide-pulse{to{transform:scaleX(1.12);opacity:.6}}
+@media(max-width:760px){.diagram-controls{min-height:96px}}
