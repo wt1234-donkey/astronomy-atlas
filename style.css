@@ -22,3 +22,7 @@
 @media(max-width:1100px){.atlas-nav{max-height:740px}}
 @media(max-width:760px){.atlas-nav{max-height:none}.topic-list{overflow-x:auto;overflow-y:hidden}.concept-intro{display:block}.concept-intro p{margin-top:8px}.concept-map{grid-template-columns:1fr 1fr}.map-column{min-height:230px}.map-column:after{display:none}}
 @media(max-width:480px){.concept-map{grid-template-columns:1fr}.map-column{min-height:auto}}
+.lighthouse{transform-origin:400px 224px;animation:spin 8s linear infinite}
+.map-column{min-height:330px}
+@media(max-width:760px){.scene-dots{display:grid;grid-template-columns:repeat(10,6px);gap:8px}.diagram-controls{height:auto;min-height:76px;gap:8px}.diagram-controls>button{white-space:nowrap}.map-column{min-height:300px}}
+@media(max-width:480px){.map-column{min-height:auto}}
