@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="现代天文学交互图谱：用可操作的动态示意，梳理宇宙的尺度、天体、观测证据和仍未解决的问题。">
+  <title>宇宙如何被认识 · 现代天文学动态图谱</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#explore">跳转至图谱</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="宇宙如何被认识，返回首页"><span class="brand-mark">✧</span><span>宇宙如何被认识<small>ATLAS OF ASTRONOMY</small></span></a>
+    <nav aria-label="主导航"><a href="#explore">动态图谱</a><a href="#chapters">知识路径</a><a href="#evidence">认知边界</a><a href="#sources">资料来源</a></nav>
+    <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ <span>暂停动效</span></button>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy"><p class="eyebrow"><span class="signal"></span> 一张从观测通向理解的地图</p>
+        <h1>从一束星光，<br>看见<span>整个宇宙。</span></h1>
+        <p class="hero-intro">从行星凌星到星系的旋转，从恒星诞生到宇宙膨胀。沿着<strong>尺度、演化、观测证据</strong>三条线索，探索现代天文学知道了什么，以及仍不知道什么。</p>
+        <a class="primary-link" href="#explore">开始探索图谱 <span aria-hidden="true">✦</span></a>
+        <p class="hero-note">互动示意图 · 基于 NASA / ESA 等公开资料 · 更新于 2026.12</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"><i></i></div><div class="orbit orbit-b"><i></i></div><div class="orbit orbit-c"><i></i></div><div class="hero-sun"></div><div class="hero-glow"></div><span class="hero-caption">01 / 04 · 从太阳系出发</span></div>
+    </section>
+
+    <section class="atlas-section" id="explore"><div class="wrap">
+      <div class="section-kicker">EXPLORE THE UNIVERSE <span>／ 交互图谱</span></div>
+      <div class="section-heading"><div><h2>选择一个问题，<br><em>让宇宙动起来。</em></h2><p>点击图谱节点或下方主题；图示为原理演示，空间尺度和速度经过简化。</p></div><div class="atlas-index">08 <small>个关键主题</small></div></div>
+      <div class="atlas-shell">
+        <aside class="atlas-nav" aria-label="图谱主题"><div class="nav-label">知识路径 <span>01—08</span></div><div id="topicList" class="topic-list"></div><div class="nav-hint">提示：按 ← → 切换主题</div></aside>
+        <div class="atlas-main"><div class="diagram-top"><span id="topicMeta">01 / 天体系统</span><span class="live-badge"><span></span> 交互示意</span></div>
+          <div class="diagram-frame"><svg id="scene" viewBox="0 0 800 470" role="img" aria-labelledby="sceneTitle sceneDesc"><title id="sceneTitle">天文学动态示意</title><desc id="sceneDesc">选择主题查看对应示意</desc></svg><div class="diagram-caption" id="diagramCaption"></div></div>
+          <div class="diagram-controls"><button id="prevTopic" type="button" aria-label="上一个主题">上一主题</button><div id="sceneDots" class="scene-dots" aria-label="主题进度"></div><button id="nextTopic" type="button" aria-label="下一个主题">下一主题</button></div>
+        </div>
+        <article class="atlas-detail"><span class="detail-tag" id="detailStatus">观测与模型</span><h3 id="detailTitle"></h3><p class="detail-lead" id="detailLead"></p>
+          <div class="detail-row"><span class="row-heading">看到了什么</span><p id="detailObserved"></p></div>
+          <div class="detail-row"><span class="row-heading">如何理解</span><p id="detailModel"></p></div>
+          <div class="detail-row"><span class="row-heading">仍需回答</span><p id="detailOpen"></p></div>
+          <div class="formula-box"><span>辅助公式 · 查看变量说明</span><button id="formulaButton" type="button" aria-expanded="false"><code id="detailFormula"></code><span aria-hidden="true">＋</span></button><p id="formulaExplain" hidden></p></div>
+          <a id="detailSource" class="source-link" href="#sources">查看原始资料 ↗</a>
+        </article>
+      </div>
+      <p class="diagram-disclaimer">图形均为教学示意，不按真实比例绘制；公式只呈现最基本的关系，其适用条件见变量说明。</p>
+    </div></section>
+
+    <section class="scale-section wrap" id="scale"><div class="section-kicker">A SENSE OF SCALE <span>／ 空间尺度</span></div><div class="section-heading"><div><h2>从地球附近，<br><em>到可观测宇宙。</em></h2><p>拖动滑杆，沿对数尺度浏览数量级。每一级代表不同的研究对象，并非连续缩放的真实地图。</p></div></div>
+      <div class="scale-panel"><div class="scale-visual" id="scaleVisual" aria-hidden="true"></div><div class="scale-content"><span class="scale-step" id="scaleStep">01 / 06</span><h3 id="scaleTitle"></h3><p id="scaleText"></p><div class="scale-reading"><span>典型距离</span><strong id="scaleDistance"></strong></div><input id="scaleSlider" type="range" min="0" max="5" step="1" value="0" aria-label="选择天文尺度"><div class="scale-endpoints"><span>地月系统</span><span>可观测宇宙</span></div></div></div>
+    </section>
+
+    <section class="chapters-section" id="chapters"><div class="wrap"><div class="section-kicker">FOLLOW THE EVIDENCE <span>／ 知识路径</span></div><div class="section-heading"><div><h2>现代天文，<br><em>是一条证据链。</em></h2><p>从电磁波和时空信号出发，串起天体系统、演化和宇宙历史。</p></div></div>
+      <div class="chapter-grid"><button class="chapter-card" data-topic="6"><span>01 / 看见</span><strong>观测宇宙</strong><p>光谱、视差、凌星和引力波将遥远天体变成可测数据。</p><i>光 · 位置 · 时间</i></button><button class="chapter-card" data-topic="0"><span>02 / 理解</span><strong>天体如何运转</strong><p>轨道、引力、核聚变和吸积描述天体的结构与变化。</p><i>行星 · 恒星 · 黑洞</i></button><button class="chapter-card" data-topic="5"><span>03 / 追溯</span><strong>宇宙的历史</strong><p>从微波背景到星系成形，观测串起漫长的宇宙时间。</p><i>早期宇宙 · 星系 · 暗成分</i></button></div>
+    </div></section>
+
+    <section class="evidence-section wrap" id="evidence"><div class="section-kicker">THE FRONTIER <span>／ 认知边界</span></div><div class="section-heading"><div><h2>我们知道得很多。<br><em>也知道问题在哪。</em></h2><p>把直接测量、模型推断与尚无定论的解释分开，是理解现代天文的起点。</p></div></div>
+      <div class="evidence-grid"><article><span class="evidence-icon evidence-measured">●</span><h3>观测稳固</h3><p>系外行星凌星的亮度下降、星系红移、宇宙微波背景以及引力波，都有独立的观测记录。</p></article><article><span class="evidence-icon evidence-model">◉</span><h3>模型有效</h3><p>广义相对论与标准宇宙学模型能解释大量数据；宇宙组成约 5% 普通物质、27% 暗物质、68% 暗能量是依赖模型的估计。</p></article><article><span class="evidence-icon evidence-open">◇</span><h3>前沿未解</h3><p>暗物质的粒子本性、暗能量是否随时间变化、早期黑洞如何快速长大，以及哈勃常数分歧仍在研究中。</p></article></div>
+      <div class="boundary-note"><span>一条重要的边界</span><p>我们能观测到的宇宙有地平线；“可观测宇宙”不等于“整个宇宙”，也不能由现有观测断言宇宙有中心或边缘。</p></div>
+    </section>
+
+    <section class="sources-section" id="sources"><div class="wrap"><div class="section-kicker">PRIMARY SOURCES <span>／ 来源与使用说明</span></div><div class="sources-layout"><div><h2>把好奇心，<br>交给证据。</h2><p>资料以 NASA、ESA 等机构公开科普与任务页面为起点。页面于 2026 年 12 月整理；系外行星数量和巡天进展会继续变化，应以实时目录为准。</p><p>此站为教学图谱。示意图为原创 SVG 动画；并非真实天文图像或数值仿真。文中概数按来源页面概括。</p></div><ol id="sourceList" class="source-list"></ol></div><footer><span>✧ 宇宙如何被认识</span><span>从可见的证据，走向尚未回答的问题。</span><a href="https://github.com/wt1234-donkey/astronomy-atlas" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></footer></div></section>
+  </main>
+</body>
+</html>
