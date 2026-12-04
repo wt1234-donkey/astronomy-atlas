@@ -317,7 +317,7 @@ function renderTopic(i){active=(i+topics.length)%topics.length;if(!visibleTopics
   $('detailSource').href=sources[t.source][1];$('detailSource').target='_blank';$('detailSource').rel='noopener noreferrer';$('detailSource').textContent=`原始资料：${sources[t.source][0]} ↗`;
   $('formulaExplain').hidden=true;$('formulaButton').setAttribute('aria-expanded','false');$('formulaButton').querySelector('span').textContent='＋';
 }
-function navigate(delta){const ids=visibleTopics(),at=ids.indexOf(active);renderTopic(ids[(at+delta+ids.length)%ids.length]);}
+function navigate(delta){const ids=visibleTopics();if(!ids.length)return;const at=ids.indexOf(active);renderTopic(ids[(at+delta+ids.length)%ids.length]);}
 $('topicSearch').addEventListener('input',e=>{query=e.target.value;const matches=visibleTopics();if(matches.length)renderTopic(matches.includes(active)?active:matches[0]);else{topicList.innerHTML='<p class="search-empty">没有匹配主题，试试更短的关键词。</p>';dots.innerHTML='';}});
 document.addEventListener('click',e=>{const chip=e.target.closest('[data-filter]');if(chip){filter=chip.dataset.filter;query='';$('topicSearch').value='';renderTopic(visibleTopics().includes(active)?active:visibleTopics()[0]);return;}const topic=e.target.closest('[data-topic]');if(topic){query='';$('topicSearch').value='';renderTopic(Number(topic.dataset.topic));if(topic.classList.contains('chapter-card')||topic.closest('.concept-map'))$('explore').scrollIntoView({behavior:paused?'instant':'smooth'});}});
 $('prevTopic').addEventListener('click',()=>navigate(-1));$('nextTopic').addEventListener('click',()=>navigate(1));
