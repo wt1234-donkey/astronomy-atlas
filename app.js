@@ -45,11 +45,11 @@ function renderTopic(i){active=(i+topics.length)%topics.length;const t=topics[ac
   $('topicMeta').textContent=`${String(active+1).padStart(2,'0')} / ${t.group}`;
   for(const [id,key] of [['detailStatus','status'],['detailTitle','title'],['detailLead','lead'],['detailObserved','observed'],['detailModel','model'],['detailOpen','open'],['detailFormula','formula'],['formulaExplain','explain'],['diagramCaption','caption']]) $(id).textContent=t[key];
   $('detailSource').href=sources[t.source][1];$('detailSource').target='_blank';$('detailSource').rel='noopener noreferrer';$('detailSource').textContent=`原始资料：${sources[t.source][0]} ↗`;
-  $('formulaExplain').hidden=true;$('formulaButton').setAttribute('aria-expanded','false');
+  $('formulaExplain').hidden=true;$('formulaButton').setAttribute('aria-expanded','false');$('formulaButton').querySelector('span').textContent='＋';
 }
 document.addEventListener('click',e=>{const topic=e.target.closest('[data-topic]');if(topic){renderTopic(Number(topic.dataset.topic));if(topic.classList.contains('chapter-card'))$('explore').scrollIntoView({behavior:paused?'instant':'smooth'});}});
 $('prevTopic').addEventListener('click',()=>renderTopic(active-1));$('nextTopic').addEventListener('click',()=>renderTopic(active+1));
-$('formulaButton').addEventListener('click',()=>{const p=$('formulaExplain');p.hidden=!p.hidden;$('formulaButton').setAttribute('aria-expanded',String(!p.hidden));});
+$('formulaButton').addEventListener('click',()=>{const p=$('formulaExplain');p.hidden=!p.hidden;$('formulaButton').setAttribute('aria-expanded',String(!p.hidden));$('formulaButton').querySelector('span').textContent=p.hidden?'＋':'－';});
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')renderTopic(active+1);if(e.key==='ArrowLeft')renderTopic(active-1);});
 $('motionToggle').addEventListener('click',()=>{paused=!paused;setMotion();});
 function setMotion(){document.body.classList.toggle('paused',paused);$('motionToggle').setAttribute('aria-pressed',String(paused));$('motionToggle').setAttribute('aria-label',paused?'播放动画':'暂停动画');$('motionToggle').innerHTML=paused?'▶ <span>播放动效</span>':'Ⅱ <span>暂停动效</span>';}
