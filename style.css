@@ -32,3 +32,12 @@
 .map-column{min-height:400px}
 @media(max-width:760px){.map-column{min-height:350px}.scene-dots{grid-template-columns:repeat(9,6px)}}
 @media(max-width:480px){.map-column{min-height:auto}}
+
+/* Topic navigation and new teaching diagrams */
+.topic-filters{display:flex;flex-wrap:wrap;gap:6px;padding:0 5px 15px;flex:none}
+.topic-filters button{border:1px solid #355368;background:#15283a;color:#aac0cc;border-radius:16px;font-size:11px;line-height:1.3;padding:5px 8px}
+.topic-filters button:hover,.topic-filters button[aria-pressed="true"]{color:#091c25;background:var(--cyan);border-color:var(--cyan)}
+.topic-list{flex:1}
+.bubble{transform-box:fill-box;transform-origin:center;animation:bubble 5s ease-in-out infinite alternate}
+@keyframes bubble{to{transform:scale(1.12);opacity:.65}}
+@media(max-width:760px){.topic-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:0 0 10px}.topic-filters button{white-space:nowrap;flex:none}.topic-list{flex:none}.diagram-controls{min-height:88px}}
