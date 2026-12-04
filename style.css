@@ -49,3 +49,4 @@
 @media(max-width:760px){.diagram-controls{min-height:96px}}
 
 .search-label{font-size:11px;color:#a9bdc8;padding:0 5px 5px}.topic-search{width:100%;border:1px solid #355368;background:#101e2e;color:#e8f5f4;border-radius:5px;padding:8px 10px;margin-bottom:13px;font-size:12px}.topic-search::placeholder{color:#778f9d}.search-empty{font-size:12px;color:#94aab8;padding:8px 10px;line-height:1.5}
+.gaia-orbit{transform-origin:403px 221px;animation:spin 9s linear infinite}
