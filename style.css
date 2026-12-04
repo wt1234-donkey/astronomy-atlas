@@ -26,3 +26,9 @@
 .map-column{min-height:330px}
 @media(max-width:760px){.scene-dots{display:grid;grid-template-columns:repeat(10,6px);gap:8px}.diagram-controls{height:auto;min-height:76px;gap:8px}.diagram-controls>button{white-space:nowrap}.map-column{min-height:300px}}
 @media(max-width:480px){.map-column{min-height:auto}}
+
+.ripple{transform-origin:265px 237px;animation:ripple 5s ease-in-out infinite alternate}
+@keyframes ripple{to{transform:scale(1.15);opacity:.45}}
+.map-column{min-height:400px}
+@media(max-width:760px){.map-column{min-height:350px}.scene-dots{grid-template-columns:repeat(9,6px)}}
+@media(max-width:480px){.map-column{min-height:auto}}
