@@ -220,7 +220,8 @@ function renderTopic(i){active=(i+topics.length)%topics.length;if(!visibleTopics
   const navBox=topicList.getBoundingClientRect(),selectedBox=selected.getBoundingClientRect();
   if(window.matchMedia('(max-width:760px)').matches) topicList.scrollLeft+=selectedBox.left-navBox.left-(navBox.width-selectedBox.width)/2;
   else topicList.scrollTop+=selectedBox.top-navBox.top-(navBox.height-selectedBox.height)/2;
-  dots.innerHTML=visibleTopics().map(j=>`<button type="button" class="${j===active?'active':''}" data-topic="${j}" aria-label="查看${topics[j].name}" aria-current="${j===active?'true':'false'}"></button>`).join('');
+  const visible=visibleTopics(),at=visible.indexOf(active),start=Math.max(0,Math.min(at-4,visible.length-9));
+  dots.innerHTML=visible.slice(start,start+9).map(j=>`<button type="button" class="${j===active?'active':''}" data-topic="${j}" aria-label="查看${topics[j].name}" aria-current="${j===active?'true':'false'}"></button>`).join('');
   $('scene').innerHTML=`<title id="sceneTitle">${t.name}动态示意</title><desc id="sceneDesc">${t.caption}</desc>${scenes[active]()}`;
   $('topicMeta').textContent=`${String(active+1).padStart(2,'0')} / ${t.group}`;
   for(const [id,key] of [['detailStatus','status'],['detailTitle','title'],['detailLead','lead'],['detailObserved','observed'],['detailModel','model'],['detailOpen','open'],['detailFormula','formula'],['formulaExplain','explain'],['diagramCaption','caption']]) $(id).textContent=t[key];
